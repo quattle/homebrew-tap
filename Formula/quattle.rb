@@ -1,9 +1,9 @@
 class Quattle < Formula
   desc "Command line for quattle, the end-to-end encrypted vault"
   homepage "https://quattle.app"
-  url "https://quattle.app/cli/releases/quattle-cli-1.10.0.zip"
-  sha256 "ac1534d0a0c8516bdc582efffa2d2040a7986a313e2fc85a541d2770c46ab6dc"
-  version "1.10.0"
+  url "https://quattle.app/cli/releases/quattle-cli-1.11.0.zip"
+  sha256 "7208592e50c13496b25bc2bf31bea7c5fda7d4a04e3fea0343fd19c6954078dc"
+  version "1.11.0"
 
   depends_on "python@3.13"
 
@@ -33,7 +33,7 @@ class Quattle < Formula
   end
 
   test do
-    assert_match "quattle-cli 1.10.0", shell_output("#{bin}/quattle version")
+    assert_match "quattle-cli 1.11.0", shell_output("#{bin}/quattle version")
     assert_match "all vectors pass", shell_output("#{bin}/quattle test")
   end
 end
