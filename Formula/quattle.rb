@@ -1,9 +1,9 @@
 class Quattle < Formula
   desc "Command line for quattle, the end-to-end encrypted vault"
   homepage "https://quattle.app"
-  url "https://quattle.app/cli/releases/quattle-cli-1.13.4.zip"
-  sha256 "995c4b2a8c9d5f340dcc16c9326113d4a63360f162c897afcd45d9ac30161aa1"
-  version "1.13.4"
+  url "https://quattle.app/cli/releases/quattle-cli-1.13.5.zip"
+  sha256 "8b832bb25af90144ab3576f76035b56eb62a312079232c58b27470b669c784ef"
+  version "1.13.5"
 
   depends_on "python@3.13"
 
@@ -25,7 +25,7 @@ class Quattle < Formula
 
   def caveats
     <<~EOS
-      quattle needs a read token and a write token from the Automation page of your vault.
+      quattle needs a read token and a write token from the Automation tab in Active Links.
       Store them with: quattle login
       Then: quattle ls, quattle put <file>, quattle serve, quattle mcp
       Docs: https://quattle.app/docs
@@ -33,7 +33,7 @@ class Quattle < Formula
   end
 
   test do
-    assert_match "quattle-cli 1.13.4", shell_output("#{bin}/quattle version")
+    assert_match "quattle-cli 1.13.5", shell_output("#{bin}/quattle version")
     assert_match "all vectors pass", shell_output("#{bin}/quattle test")
   end
 end
